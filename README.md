@@ -39,12 +39,11 @@ sh decrypt.sh
 sh scripts/install-codex.sh
 ```
 
-## Aggiornamenti automatici (mai più il feed del fornitore)
+## Aggiornamenti automatici (solo dal feed proprio)
 
-Il feed del fornitore, dalla 1.9.34, distribuisce le build ReelFactory, che
-pretendono l'abbonamento attivo. Qui non si usa più: `install.json` punta a un
-feed nostro, sul repo pubblico, che resta sul motore `1.9.32` standalone
-(nessun account).
+`install.json` punta a un feed nostro, sul repo pubblico, che resta sul motore
+`1.9.32` standalone (nessun account). Nessuna build `1.9.34+`: quelle
+pretendono l'abbonamento attivo.
 
 Pubblicare una versione è un comando:
 
