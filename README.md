@@ -39,6 +39,30 @@ sh decrypt.sh
 sh scripts/install-codex.sh
 ```
 
+## Aggiornamenti automatici (mai più il feed del fornitore)
+
+Il feed del fornitore, dalla 1.9.34, distribuisce le build ReelFactory, che
+pretendono l'abbonamento attivo. Qui non si usa più: `install.json` punta a un
+feed nostro, sul repo pubblico, che resta sul motore `1.9.32` standalone
+(nessun account).
+
+Pubblicare una versione è un comando:
+
+```sh
+sh scripts/publish-porting-release.sh 1.9.33
+```
+
+Crea la release `porting-v<versione>` con il `.tar.gz` del motore (circa 230 MB)
+e riscrive `program-feed.txt` nella release fissa `porting-feed`, che il motore
+legge. Il confronto guarda solo i primi tre numeri: ogni pubblicazione deve
+alzare il terzo (lo script lo impone). Lo SHA-256 e la dimensione finiscono nel
+feed e vengono verificati a ogni installazione; l'ancora Node resta
+`nodejs.org`.
+
+Il feed è
+`https://github.com/luke30001/reelstudio2/releases/download/porting-feed/program-feed.txt`
+e la release `porting-feed` non va cancellata.
+
 Dopo modifiche locali:
 
 ```sh
