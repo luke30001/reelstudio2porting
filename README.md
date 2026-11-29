@@ -52,7 +52,7 @@ Pubblicare una versione è un comando:
 sh scripts/publish-porting-release.sh 1.9.33
 ```
 
-Crea la release `porting-v<versione>` con il `.tar.gz` del motore (circa 230 MB)
+Crea la release `porting-v<versione>` con il pacchetto cifrato del motore (circa 230 MB)
 e riscrive `program-feed.txt` nella release fissa `porting-feed`, che il motore
 legge. Il confronto guarda solo i primi tre numeri: ogni pubblicazione deve
 alzare il terzo (lo script lo impone). Lo SHA-256 e la dimensione finiscono nel
@@ -62,6 +62,10 @@ feed e vengono verificati a ogni installazione; l'ancora Node resta
 Il feed è
 `https://github.com/luke30001/reelstudio2/releases/download/porting-feed/program-feed.txt`
 e la release `porting-feed` non va cancellata.
+
+Repo e release sono pubblici ma il **codice viaggia cifrato**: il `.tar.gz.enc`
+si apre solo con la chiave condivisa (`~/.reelstudio2.key`), che il motore usa
+da solo dopo il download. Lo SHA-256 nel feed è quello del file cifrato.
 
 Dopo modifiche locali:
 
